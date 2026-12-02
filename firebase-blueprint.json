@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile of a Friends Club member visible to other signed-in members.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "favoriteGenre": { "type": "string", "enum": ["Cinema", "Music", "Gaming", "Comedy", "Books"] },
+        "statusText": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "isOnline": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "avatarUrl", "favoriteGenre", "statusText", "visibility", "isOnline", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII record for a Friends Club member, accessible strictly by the owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Real-time social and entertainment chat lounge room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "enum": ["Watch Party", "Music Lounge", "Game Night", "General Hangout"] },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isPublic": { "type": "boolean" },
+        "nowPlayingTitle": { "type": "string", "maxLength": 120 },
+        "nowPlayingNote": { "type": "string", "maxLength": 120 },
+        "coverImage": { "type": "string", "maxLength": 300 },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "category", "ownerId", "ownerName", "isPublic", "nowPlayingTitle", "nowPlayingNote", "coverImage", "messageCount", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Real-time message inside a chat room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomIsPublic": { "type": "boolean" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "senderHandle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "senderAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "replyToAuthor": { "type": "string", "maxLength": 60 },
+        "replyToPreview": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "roomIsPublic", "senderId", "senderName", "senderHandle", "senderAvatar", "text", "replyToAuthor", "replyToPreview", "createdAt"]
+    },
+    "MessageReaction": {
+      "title": "MessageReaction",
+      "description": "Emoji reaction by a member on a room message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomIsPublic": { "type": "boolean" },
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "emoji": { "type": "string", "enum": ["❤️", "🔥", "😂", "🎬", "🎵"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "roomIsPublic", "messageId", "emoji", "createdAt"]
+    },
+    "DirectChat": {
+      "title": "DirectChat",
+      "description": "1-on-1 direct message conversation between two Friends Club members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "userAId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userAName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userAAvatar": { "type": "string", "maxLength": 500 },
+        "userBId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userBName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userBAvatar": { "type": "string", "maxLength": 500 },
+        "lastMessageText": { "type": "string", "maxLength": 200 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "userAId", "userAName", "userAAvatar", "userBId", "userBName", "userBAvatar", "lastMessageText", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Private message inside a 1-on-1 direct chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "participantIds", "senderId", "senderName", "text", "createdAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Public Lite Instagram post sharing photos, videos, reels, or entertainment moments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["Photography", "Reels", "Cinema", "Music", "Gaming", "Hangout"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "mediaType": { "type": "string", "enum": ["none", "photo", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 750000 },
+        "mediaTag": { "type": "string", "maxLength": 120 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "authorHandle", "authorAvatar", "category", "title", "content", "mediaType", "mediaUrl", "mediaTag", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Member like record on a social post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a social feed post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "authorHandle", "authorAvatar", "text", "visibility", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour public photo, video, or note story posted by a club member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["photo", "video", "note"] },
+        "mediaUrl": { "type": "string", "maxLength": 750000 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "backgroundColor": { "type": "string", "maxLength": 32 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "viewsCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "authorHandle", "authorAvatar", "mediaType", "mediaUrl", "caption", "backgroundColor", "visibility", "viewsCount", "expiresAt", "createdAt"]
+    },
+    "EntertainmentPick": {
+      "title": "EntertainmentPick",
+      "description": "Queued movie, music track, or game night pick for the Watch & Play Lounge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "creatorOrHost": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["Movie", "Music", "Game", "Watchlist"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "votesCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["queued", "playing", "completed"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "title", "creatorOrHost", "type", "note", "votesCount", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "PickVote": {
+      "title": "PickVote",
+      "description": "Member upvote on an entertainment pick.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pickId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pickId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "UserPublic" },
+      "description": "Public club member profiles readable by signed-in members."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "UserPrivate" },
+      "description": "Owner-only PII record containing member email."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "ChatRoom" },
+      "description": "Real-time club chat & entertainment lounge rooms."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "RoomMessage" },
+      "description": "Real-time messages within a chat room."
+    },
+    "/rooms/{roomId}/messages/{messageId}/reactions/{userId}": {
+      "schema": { "$ref": "MessageReaction" },
+      "description": "Per-user emoji reaction on a room message."
+    },
+    "/direct_chats/{chatId}": {
+      "schema": { "$ref": "DirectChat" },
+      "description": "1-on-1 direct message thread between two members."
+    },
+    "/direct_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "DirectMessage" },
+      "description": "Messages in a 1-on-1 direct chat."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "SocialPost" },
+      "description": "Public photo, video, and social feed posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "PostLike" },
+      "description": "Atomic like records for social posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "PostComment" },
+      "description": "Real-time comments on social posts."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "Story" },
+      "description": "24-hour public photo, video, and note stories."
+    },
+    "/entertainment_picks/{pickId}": {
+      "schema": { "$ref": "EntertainmentPick" },
+      "description": "Watch & Play Lounge entertainment queue."
+    },
+    "/entertainment_picks/{pickId}/votes/{userId}": {
+      "schema": { "$ref": "PickVote" },
+      "description": "Atomic vote records for entertainment picks."
+    }
+  }
+}

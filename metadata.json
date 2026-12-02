@@ -1,0 +1,8 @@
+{
+  "name": "Friends Club",
+  "description": "An entertainment and social networking club with real-time chat rooms, direct messaging, social feeds, and live watch & play lounges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
