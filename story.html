@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Club ❤️</title>
+<style>
+body{font-family:Arial;margin:0;background:#fafafa;padding-bottom:80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
+.story-row{display:flex;gap:12px;padding:12px;overflow-x:auto;background:#fff}
+.story{width:70px;height:70px;border-radius:50%;border:3px solid #ff3d7a;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;cursor:pointer;background:#eee;overflow:hidden}
+.story img{width:100%;height:100%;object-fit:cover}
+.post{background:#fff;margin:10px;padding:12px;border-radius:12px;border:1px solid #ddd}
+.plus{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#ff3d7a;color:#fff;font-size:35px;border-radius:50%;border:none;z-index:20}
+.menu{display:none;position:fixed;bottom:90px;right:20px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 0 10px #aaa;z-index:20}
+.menu button{display:block;width:160px;padding:10px;margin:5px;border:none;background:#eee;border-radius:8px}
+.popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:50;overflow-y:auto}
+.box{background:#fff;padding:20px;border-radius:15px;width:88%;max-width:420px;margin:20px 0}
+input,select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+.chip{padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#eee;margin:3px;cursor:pointer;display:inline-block}
+.chip.active{background:#ff3d7a;color:#fff}
+#preview{width:100%;height:300px;border-radius:15px;object-fit:cover;background:linear-gradient(135deg,#ff3d7a,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;text-align:center;position:relative;overflow:hidden}
+#preview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#previewText{position:absolute;z-index:2;text-shadow:0 2px 8px #000;padding:10px}
+#previewSticker{position:absolute;top:15px;right:15px;font-size:42px;z-index:2}
+.viewer{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center}
+.viewer img{max-width:100%;max-height:85vh;border-radius:12px}
+.progress{position:absolute;top:10px;left:10px;right:10px;height:4px;background:#555;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#fff;width:0%}
+</style>
+</head>
+<body>
+
+<div class="top"><b>Friends Club ❤️</b><button onclick="showLogin()">Login</button></div>
+
+<div class="story-row" id="storyRow">
+<div class="story" onclick="openStory()">+</div>
+<div class="story" onclick="viewStory(this)">😎</div>
+<div class="story" onclick="viewStory(this)">🔥</div>
+<div class="story" onclick="viewStory(this)">💖</div>
+<div class="story" onclick="viewStory(this)">🎧</div>
+</div>
+
+<div class="post"><b>@your_friend • Collab with @you</b><p>My new story! 🎶</p><p>Tagged: @friend1 @friend2</p><img src="https://picsum.photos/400/250" style="width:100%;border-radius:10px"></div>
+
+<button class="plus" onclick="toggleMenu()">+</button>
+<div class="menu" id="menu">
+<button onclick="openStory()">📸 Story</button>
+<button onclick="alert('Reel Upload - Video Select Cheyyi')">🎬 Reel</button>
+<button onclick="alert('Highlights - Old Story Select Cheyyi')">✨ Highlights</button>
+<button onclick="openPost()">🖼️ Feed Post</button>
+</div>
+
+<div class="popup" id="loginPop"><div class="box"><h3>Phone OTP Login</h3><input id="phone" placeholder="Phone - 98765 43210"><button onclick="sendOtp()">Send OTP</button><input id="otp" placeholder="Enter OTP - 1234"><button onclick="login()">Login</button><button onclick="closeAll()">Close</button></div></div>
+
+<div class="popup" id="storyPop"><div class="box">
+<h3>✨ Create Story</h3>
+<div id="preview"><span id="previewText">Your Story ❤️</span><span id="previewSticker"></span></div>
+<input type="file" accept="image/*" onchange="loadImg(event)">
+<p><b>🎨 Filters</b></p>
+<div id="filters"></div>
+<p><b>🎵 Music</b></p>
+<select id="musicSel" onchange="playMusic()"><option value="">No Music</option><option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Oo Antava - Telugu 🎵</option><option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">Srivalli - Telugu 🎵</option><option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">Butta Bomma 🎵</option><option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">Kesariya - Hindi 🎵</option><option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3">As It Was - English 🎵</option></select>
+<audio id="audio" controls style="width:100%"></audio>
+<p><b>😍 Stickers</b></p><div id="stickers"></div>
+<input id="storyText" placeholder="Add Text..." oninput="document.getElementById('previewText').innerText=this.value||'Your Story ❤️'">
+<input placeholder="Tag Friends - @friend">
+<input placeholder="Collab With - @friend">
+<input placeholder="📍 Location - Madanapalle">
+<select><option>📊 Poll - Yes / No</option><option>❓ Question - Ask Me</option><option>😍 Emoji Slider</option></select>
+<button onclick="postStory()" style="background:#ff3d7a;color:#fff">Post Story 🚀</button>
+<button onclick="closeAll()">Close</button>
+</div></div>
+
+<div class="popup" id="postPop"><div class="box"><h3>New Feed Post</h3><input type="file"><input placeholder="Caption..."><input placeholder="Tag People - @friend1, @friend2"><input placeholder="Add Collaborator - @friend"><button onclick="alert('Post Done!')">Share Post</button><button onclick="closeAll()">Close</button></div></div>
+
+<div class="viewer" id="viewer"><div class="progress"><div id="bar"></div></div><img id="viewerImg"><button onclick="document.getElementById('viewer').style.display='none'" style="position:absolute;top:20px;right:15px;background:#fff;border:none;padding:8px 12px;border-radius:20px">✕</button><p id="viewerTxt" style="position:absolute;bottom:20px;color:#fff;font-weight:800;text-align:center;width:100%"></p></div>
+
+<script>
+let curFilter='none',curImg='',curSticker='';
+const filters=[['Normal','none'],['Vintage','sepia(.6) contrast(1.1)'],['B&W','grayscale(1)'],['Neon','saturate(2) contrast(1.2)'],['Beauty','brightness(1.15) saturate(1.2)'],['Warm','sepia(.3) saturate(1.4)'],['Cool','hue-rotate(180deg)'],['Retro','sepia(.8)'],['Glow','brightness(1.3) saturate(1.5)'],['Dream','blur(.5px) brightness(1.2)']];
+document.getElementById('filters').innerHTML=filters.map((f,i)=>`<span class="chip ${i==0?'active':''}" onclick="setFilter('${f[1]}',this)">${f[0]}</span>`).join('');
+const stickers=['❤️','🔥','😂','🎵','👑','⭐','🌸','🎉'];
+document.getElementById('stickers').innerHTML=stickers.map(s=>`<span style="font-size:28px;cursor:pointer" onclick="setSticker('${s}',this)">${s}</span>`).join(' ');
+function setFilter(f,el){curFilter=f;document.querySelectorAll('#filters .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');let img=document.querySelector('#preview img');if(img)img.style.filter=f;document.getElementById('preview').style.filter='none'}
+function setSticker(s,el){curSticker=s;document.getElementById('previewSticker').innerText=s}
+function loadImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{curImg=r.result;let p=document.getElementById('preview');p.innerHTML=`<img src="${curImg}" style="filter:${curFilter}"><span id="previewText">${document.getElementById('storyText').value||'Your Story ❤️'}</span><span id="previewSticker">${curSticker}</span>`};r.readAsDataURL(f)}
+function playMusic(){let a=document.getElementById('audio');a.src=document.getElementById('musicSel').value;a.play()}
+function toggleMenu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
+function showLogin(){document.getElementById('loginPop').style.display='flex'}
+function openStory(){document.getElementById('storyPop').style.display='flex';document.getElementById('menu').style.display='none'}
+function openPost(){document.getElementById('postPop').style.display='flex';document.getElementById('menu').style.display='none'}
+function closeAll(){document.querySelectorAll('.popup').forEach(e=>e.style.display='none')}
+function sendOtp(){alert('OTP Sent to '+document.getElementById('phone').value+' - Demo OTP: 1234')}
+function login(){if(document.getElementById('otp').value=='1234'){alert('Login Success!');closeAll()}else{alert('Wrong OTP')}}
+function postStory(){let img=curImg||'https://picsum.photos/400/500';let d=document.createElement('div');d.className='story';d.innerHTML=`<img src="${img}" style="filter:${curFilter}">`;d.onclick=()=>viewStory(d);d.dataset.text=document.getElementById('storyText').value||'Your Story ❤️';document.getElementById('storyRow').prepend(d);alert('Story Posted! 🎉');closeAll()}
+function viewStory(el){let img=el.querySelector('img');let v=document.getElementById('viewer');v.style.display='flex';document.getElementById('viewerImg').src=img?img.src:'https://picsum.photos/400/500';document.getElementById('viewerTxt').innerText=el.dataset.text||'Friend Story ❤️';let bar=document.getElementById('bar');bar.style.width='0%';let w=0;let t=setInterval(()=>{w+=2;bar.style.width=w+'%';if(w>=100){clearInterval(t);v.style.display='none'}},100)}
+</script>
+</body>
+</html>
